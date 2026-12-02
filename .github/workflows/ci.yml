@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+      - name: Install
+        working-directory: backend
+        run: uv sync --extra dev
+      - name: Lint
+        working-directory: backend
+        run: uv run ruff check .
+      - name: Format check
+        working-directory: backend
+        run: uv run ruff format --check .
+      - name: Type check
+        working-directory: backend
+        run: uv run mypy src
+      - name: Tests with core coverage gate
+        working-directory: backend
+        run: |
+          uv run pytest             --cov=geo_news.ingestion.dedup             --cov=geo_news.ingestion.relevance             --cov=geo_news.ingestion.pipeline             --cov=geo_news.nlp.gazetteer             --cov=geo_news.nlp.extractor             --cov=geo_news.geocoding.resolver             --cov=geo_news.geocoding.cache             --cov=geo_news.geocoding.spatial             --cov=geo_news.services.markers             --cov=geo_news.services.articles             --cov=geo_news.domain.schemas             --cov=geo_news.domain.enums             --cov-report=term-missing             --cov-fail-under=80
+      - name: Contract
+        working-directory: backend
+        run: uv run pytest tests/contract
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+      - name: Lint
+        working-directory: frontend
+        run: npm run lint
+      - name: Type check
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Tests
+        working-directory: frontend
+        run: npm test
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+      - name: Bundle budget
+        working-directory: frontend
+        run: |
+          node -e '
+          const fs=require("fs"),zlib=require("zlib"),path=require("path");
+          const dir="dist/assets";
+          const gz=f=>zlib.gzipSync(fs.readFileSync(path.join(dir,f))).length;
+          const files=fs.readdirSync(dir).filter(f=>f.endsWith(".js"));
+          const initial=files.filter(f=>f.startsWith("index-")).reduce((s,f)=>s+gz(f),0);
+          const map=files.filter(f=>/^(maplibre|three|MapPage)-/.test(f)).reduce((s,f)=>s+gz(f),0);
+          console.log({initialKB:(initial/1024).toFixed(1),mapKB:(map/1024).toFixed(1)});
+          if(initial>200*1024) throw new Error("Initial JS exceeds 200KB gzip");
+          if(map>600*1024) throw new Error("Map chunk exceeds 600KB gzip");
+          '
