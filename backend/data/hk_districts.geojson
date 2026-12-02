@@ -1,0 +1,834 @@
+{
+  "type": "FeatureCollection",
+  "name": "hk_districts_demo",
+  "note": "Demo approximation; replace with DATA.GOV.HK authoritative boundaries.",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-CW",
+        "name_en": "Central and Western",
+        "name_zh_hant": "中西區",
+        "aliases": [
+          "Central",
+          "Admiralty",
+          "Sheung Wan",
+          "Sai Ying Pun",
+          "Kennedy Town"
+        ],
+        "centroid": [
+          114.15,
+          22.286
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.13900000000001,
+              22.275000000000002
+            ],
+            [
+              114.161,
+              22.275000000000002
+            ],
+            [
+              114.161,
+              22.297
+            ],
+            [
+              114.13900000000001,
+              22.297
+            ],
+            [
+              114.13900000000001,
+              22.275000000000002
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-EA",
+        "name_en": "Eastern",
+        "name_zh_hant": "東區",
+        "aliases": [
+          "North Point",
+          "Quarry Bay",
+          "Tai Koo",
+          "Sai Wan Ho",
+          "Shau Kei Wan",
+          "Chai Wan"
+        ],
+        "centroid": [
+          114.224,
+          22.284
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.21300000000001,
+              22.273
+            ],
+            [
+              114.235,
+              22.273
+            ],
+            [
+              114.235,
+              22.294999999999998
+            ],
+            [
+              114.21300000000001,
+              22.294999999999998
+            ],
+            [
+              114.21300000000001,
+              22.273
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-IS",
+        "name_en": "Islands",
+        "name_zh_hant": "離島區",
+        "aliases": [
+          "Lantau",
+          "Tung Chung",
+          "Cheung Chau",
+          "Lamma",
+          "Discovery Bay",
+          "Mui Wo"
+        ],
+        "centroid": [
+          113.946,
+          22.261
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.935,
+              22.25
+            ],
+            [
+              113.957,
+              22.25
+            ],
+            [
+              113.957,
+              22.272
+            ],
+            [
+              113.935,
+              22.272
+            ],
+            [
+              113.935,
+              22.25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-KC",
+        "name_en": "Kowloon City",
+        "name_zh_hant": "九龍城區",
+        "aliases": [
+          "Kowloon City",
+          "Hung Hom",
+          "Kowloon Tong",
+          "To Kwa Wan",
+          "Ho Man Tin"
+        ],
+        "centroid": [
+          114.187,
+          22.33
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.176,
+              22.319
+            ],
+            [
+              114.198,
+              22.319
+            ],
+            [
+              114.198,
+              22.340999999999998
+            ],
+            [
+              114.176,
+              22.340999999999998
+            ],
+            [
+              114.176,
+              22.319
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-KT",
+        "name_en": "Kwai Tsing",
+        "name_zh_hant": "葵青區",
+        "aliases": [
+          "Kwai Chung",
+          "Tsing Yi",
+          "Kwai Fong"
+        ],
+        "centroid": [
+          114.13,
+          22.354
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.119,
+              22.343
+            ],
+            [
+              114.14099999999999,
+              22.343
+            ],
+            [
+              114.14099999999999,
+              22.365
+            ],
+            [
+              114.119,
+              22.365
+            ],
+            [
+              114.119,
+              22.343
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-KU",
+        "name_en": "Kwun Tong",
+        "name_zh_hant": "觀塘區",
+        "aliases": [
+          "Kwun Tong",
+          "Kowloon Bay",
+          "Ngau Tau Kok",
+          "Lam Tin",
+          "Yau Tong"
+        ],
+        "centroid": [
+          114.226,
+          22.313
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.215,
+              22.302
+            ],
+            [
+              114.237,
+              22.302
+            ],
+            [
+              114.237,
+              22.323999999999998
+            ],
+            [
+              114.215,
+              22.323999999999998
+            ],
+            [
+              114.215,
+              22.302
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-NO",
+        "name_en": "North",
+        "name_zh_hant": "北區",
+        "aliases": [
+          "Sheung Shui",
+          "Fanling",
+          "Ta Kwu Ling"
+        ],
+        "centroid": [
+          114.138,
+          22.494
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.12700000000001,
+              22.483
+            ],
+            [
+              114.149,
+              22.483
+            ],
+            [
+              114.149,
+              22.505
+            ],
+            [
+              114.12700000000001,
+              22.505
+            ],
+            [
+              114.12700000000001,
+              22.483
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-SK",
+        "name_en": "Sai Kung",
+        "name_zh_hant": "西貢區",
+        "aliases": [
+          "Sai Kung",
+          "Tseung Kwan O",
+          "Clear Water Bay"
+        ],
+        "centroid": [
+          114.27,
+          22.382
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.259,
+              22.371000000000002
+            ],
+            [
+              114.28099999999999,
+              22.371000000000002
+            ],
+            [
+              114.28099999999999,
+              22.393
+            ],
+            [
+              114.259,
+              22.393
+            ],
+            [
+              114.259,
+              22.371000000000002
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-ST",
+        "name_en": "Sha Tin",
+        "name_zh_hant": "沙田區",
+        "aliases": [
+          "Sha Tin",
+          "Shatin",
+          "Ma On Shan",
+          "Fo Tan",
+          "Tai Wai"
+        ],
+        "centroid": [
+          114.197,
+          22.377
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.186,
+              22.366
+            ],
+            [
+              114.208,
+              22.366
+            ],
+            [
+              114.208,
+              22.387999999999998
+            ],
+            [
+              114.186,
+              22.387999999999998
+            ],
+            [
+              114.186,
+              22.366
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-SS",
+        "name_en": "Sham Shui Po",
+        "name_zh_hant": "深水埗區",
+        "aliases": [
+          "Sham Shui Po",
+          "Cheung Sha Wan",
+          "Lai Chi Kok",
+          "Shek Kip Mei"
+        ],
+        "centroid": [
+          114.162,
+          22.33
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.15100000000001,
+              22.319
+            ],
+            [
+              114.173,
+              22.319
+            ],
+            [
+              114.173,
+              22.340999999999998
+            ],
+            [
+              114.15100000000001,
+              22.340999999999998
+            ],
+            [
+              114.15100000000001,
+              22.319
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-SO",
+        "name_en": "Southern",
+        "name_zh_hant": "南區",
+        "aliases": [
+          "Aberdeen",
+          "Stanley",
+          "Ap Lei Chau",
+          "Repulse Bay",
+          "Pok Fu Lam"
+        ],
+        "centroid": [
+          114.158,
+          22.246
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.147,
+              22.235
+            ],
+            [
+              114.169,
+              22.235
+            ],
+            [
+              114.169,
+              22.256999999999998
+            ],
+            [
+              114.147,
+              22.256999999999998
+            ],
+            [
+              114.147,
+              22.235
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-TP",
+        "name_en": "Tai Po",
+        "name_zh_hant": "大埔區",
+        "aliases": [
+          "Tai Po",
+          "Tai Mei Tuk"
+        ],
+        "centroid": [
+          114.164,
+          22.45
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.153,
+              22.439
+            ],
+            [
+              114.175,
+              22.439
+            ],
+            [
+              114.175,
+              22.461
+            ],
+            [
+              114.153,
+              22.461
+            ],
+            [
+              114.153,
+              22.439
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-TW",
+        "name_en": "Tsuen Wan",
+        "name_zh_hant": "荃灣區",
+        "aliases": [
+          "Tsuen Wan",
+          "Tsuen King Circuit"
+        ],
+        "centroid": [
+          114.114,
+          22.371
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.10300000000001,
+              22.36
+            ],
+            [
+              114.125,
+              22.36
+            ],
+            [
+              114.125,
+              22.381999999999998
+            ],
+            [
+              114.10300000000001,
+              22.381999999999998
+            ],
+            [
+              114.10300000000001,
+              22.36
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-TM",
+        "name_en": "Tuen Mun",
+        "name_zh_hant": "屯門區",
+        "aliases": [
+          "Tuen Mun",
+          "Tuen Mun Town"
+        ],
+        "centroid": [
+          113.977,
+          22.391
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              113.96600000000001,
+              22.38
+            ],
+            [
+              113.988,
+              22.38
+            ],
+            [
+              113.988,
+              22.401999999999997
+            ],
+            [
+              113.96600000000001,
+              22.401999999999997
+            ],
+            [
+              113.96600000000001,
+              22.38
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-WC",
+        "name_en": "Wan Chai",
+        "name_zh_hant": "灣仔區",
+        "aliases": [
+          "Wan Chai",
+          "Causeway Bay",
+          "Happy Valley"
+        ],
+        "centroid": [
+          114.175,
+          22.279
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.164,
+              22.268
+            ],
+            [
+              114.18599999999999,
+              22.268
+            ],
+            [
+              114.18599999999999,
+              22.29
+            ],
+            [
+              114.164,
+              22.29
+            ],
+            [
+              114.164,
+              22.268
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-WT",
+        "name_en": "Wong Tai Sin",
+        "name_zh_hant": "黃大仙區",
+        "aliases": [
+          "Wong Tai Sin",
+          "Diamond Hill",
+          "San Po Kong"
+        ],
+        "centroid": [
+          114.196,
+          22.342
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.185,
+              22.331
+            ],
+            [
+              114.207,
+              22.331
+            ],
+            [
+              114.207,
+              22.352999999999998
+            ],
+            [
+              114.185,
+              22.352999999999998
+            ],
+            [
+              114.185,
+              22.331
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-YT",
+        "name_en": "Yau Tsim Mong",
+        "name_zh_hant": "油尖旺區",
+        "aliases": [
+          "Yau Tsim Mong",
+          "Mong Kok",
+          "Tsim Sha Tsui",
+          "Yau Ma Tei",
+          "Jordan",
+          "Tai Kok Tsui"
+        ],
+        "centroid": [
+          114.17,
+          22.312
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.159,
+              22.301000000000002
+            ],
+            [
+              114.181,
+              22.301000000000002
+            ],
+            [
+              114.181,
+              22.323
+            ],
+            [
+              114.159,
+              22.323
+            ],
+            [
+              114.159,
+              22.301000000000002
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "HK-YL",
+        "name_en": "Yuen Long",
+        "name_zh_hant": "元朗區",
+        "aliases": [
+          "Yuen Long",
+          "Tin Shui Wai",
+          "Kam Tin"
+        ],
+        "centroid": [
+          114.022,
+          22.445
+        ],
+        "population": null
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              114.01100000000001,
+              22.434
+            ],
+            [
+              114.033,
+              22.434
+            ],
+            [
+              114.033,
+              22.456
+            ],
+            [
+              114.01100000000001,
+              22.456
+            ],
+            [
+              114.01100000000001,
+              22.434
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
