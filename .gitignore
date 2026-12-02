@@ -43,6 +43,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Caches
+.coverage
+coverage.xml
+htmlcov/
 .cache/
 .turbo/
 .pytest_cache/
