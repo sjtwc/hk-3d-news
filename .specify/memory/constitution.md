@@ -1,34 +1,3 @@
-<!--
-Sync Impact Report
-==================
-Version change: (uninitialized template) → 1.0.0
-Bump type rationale: Initial ratification. The constitution previously contained only
-template placeholders, so this is the first substantive version.
-
-Modified principles:
-- Principle 1 placeholder → I. Code Quality
-- Principle 2 placeholder → II. Testing Standards (NON-NEGOTIABLE)
-- Principle 3 placeholder → III. User Experience Consistency
-- Principle 4 placeholder → IV. Performance Requirements
-- Principle 5 placeholder → removed (requested focus areas define four principles)
-
-Added sections:
-- Additional Constraints
-- Development Workflow & Quality Gates
-- Governance
-
-Removed sections: None (template placeholders replaced)
-
-Deferred TODOs:
-- TODO(PROJECT_STACK): Application language, framework, and hosting stack are not yet
-  defined in the repository. Technology-specific gates must be added once the stack
-  is chosen.
-
-Template sync:
-- Template: constitution-template (source: core)
-- Resolver: .specify/scripts/bash/resolve-template.sh constitution-template --json
--->
-
 # Job Hunt Constitution
 
 ## Core Principles
