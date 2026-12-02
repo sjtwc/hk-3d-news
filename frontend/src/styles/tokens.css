@@ -1,0 +1,38 @@
+:root {
+  --color-bg: #07131b;
+  --color-surface: #0e2230;
+  --color-surface-raised: #143244;
+  --color-border: #24516a;
+  --color-text: #eaf6ff;
+  --color-text-muted: #9fc3d8;
+  --color-accent: #38d6c9;
+  --color-accent-strong: #16b3a6;
+  --color-warning: #f4b942;
+  --color-danger: #ff6b6b;
+  --color-topic-politics: #ff8fab;
+  --color-topic-transport: #58c7ff;
+  --color-topic-housing: #ffc857;
+  --color-topic-weather: #7bdff2;
+  --color-topic-business: #b8f2a8;
+  --color-topic-general: #c9b6ff;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-sans: "Inter", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.5rem;
+  --shadow-panel: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --motion-fast: 120ms;
+  --motion-normal: 220ms;
+  --z-header: 20;
+  --z-panel: 30;
+  --z-overlay: 40;
+}
