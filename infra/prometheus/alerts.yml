@@ -1,0 +1,21 @@
+groups:
+  - name: geo-news
+    rules:
+      - alert: SourceFailing
+        expr: increase(geo_news_source_failures_total[10m]) >= 2
+        labels:
+          severity: warning
+        annotations:
+          summary: A news source has failed twice in ten minutes
+      - alert: IngestionStale
+        expr: time() - geo_news_last_success_timestamp_seconds > 7200
+        labels:
+          severity: warning
+        annotations:
+          summary: No successful ingestion in two hours
+      - alert: ApiLatencyHigh
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.3
+        labels:
+          severity: warning
+        annotations:
+          summary: API read p95 latency exceeds 300ms
