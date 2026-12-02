@@ -1,0 +1,939 @@
+openapi: 3.1.0
+info:
+  title: 3D News Geo-Map API
+  version: 1.0.0
+  description: |
+    Public and administrative contract for the Hong Kong 3D news map.
+
+    Public map routes are anonymous. Administrative routes require a bearer token
+    (`ADMIN_API_TOKEN`) and are marked with the `bearerAuth` security scheme.
+
+    All errors use RFC 9457 `application/problem+json`.
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://api.example.com/api/v1
+    description: Production placeholder
+tags:
+  - name: Map
+    description: Public district, marker, and article data
+  - name: Reports
+    description: Public correction reports
+  - name: Admin
+    description: Source and ingestion administration
+  - name: Health
+    description: Liveness and readiness
+
+paths:
+  /health/live:
+    get:
+      tags: [Health]
+      operationId: getLiveness
+      summary: Liveness probe
+      responses:
+        "200":
+          description: Process is running
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: getReadiness
+      summary: Readiness probe
+      responses:
+        "200":
+          description: Dependencies are reachable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: A dependency is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /districts:
+    get:
+      tags: [Map]
+      operationId: listDistricts
+      summary: List the 18 Hong Kong districts
+      parameters:
+        - name: include_geometry
+          in: query
+          description: Include district boundary polygons as GeoJSON.
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: District list
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DistrictCollection"
+        "304":
+          description: Not modified
+  /districts/{code}:
+    get:
+      tags: [Map]
+      operationId: getDistrict
+      summary: Get one district
+      parameters:
+        - $ref: "#/components/parameters/DistrictCodePath"
+      responses:
+        "200":
+          description: District
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/District"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /districts/{code}/articles:
+    get:
+      tags: [Map]
+      operationId: listDistrictArticles
+      summary: List articles plotted on a district
+      parameters:
+        - $ref: "#/components/parameters/DistrictCodePath"
+        - $ref: "#/components/parameters/FromQuery"
+        - $ref: "#/components/parameters/ToQuery"
+        - $ref: "#/components/parameters/SourceIdsQuery"
+        - $ref: "#/components/parameters/TopicsQuery"
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: Paginated articles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticlePage"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /markers:
+    get:
+      tags: [Map]
+      operationId: listMarkers
+      summary: List district marker aggregates for the active filters
+      parameters:
+        - $ref: "#/components/parameters/FromQuery"
+        - $ref: "#/components/parameters/ToQuery"
+        - $ref: "#/components/parameters/SourceIdsQuery"
+        - $ref: "#/components/parameters/TopicsQuery"
+        - $ref: "#/components/parameters/DistrictCodesQuery"
+      responses:
+        "200":
+          description: Marker aggregates
+          headers:
+            Cache-Control:
+              $ref: "#/components/headers/CacheControl"
+            ETag:
+              $ref: "#/components/headers/ETag"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarkerList"
+        "304":
+          description: Not modified
+  /meta:
+    get:
+      tags: [Map]
+      operationId: getMeta
+      summary: Get map metadata and filter options
+      responses:
+        "200":
+          description: Metadata
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Meta"
+
+  /reports:
+    post:
+      tags: [Reports]
+      operationId: createReport
+      summary: Report an incorrect or ambiguous district
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReportCreate"
+      responses:
+        "201":
+          description: Report accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Report"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+  /sources:
+    get:
+      tags: [Admin]
+      operationId: listSources
+      summary: List configured news sources
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: active
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: Source list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Source"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Admin]
+      operationId: createSource
+      summary: Add a Hong Kong news source
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SourceCreate"
+      responses:
+        "201":
+          description: Source created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Source"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /sources/{source_id}:
+    patch:
+      tags: [Admin]
+      operationId: updateSource
+      summary: Update a source
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/SourceIdPath"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SourceUpdate"
+      responses:
+        "200":
+          description: Updated source
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Source"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      tags: [Admin]
+      operationId: deleteSource
+      summary: Remove a source
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/SourceIdPath"
+      responses:
+        "204":
+          description: Source removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /sources/{source_id}/status:
+    get:
+      tags: [Admin]
+      operationId: getSourceStatus
+      summary: Get source health and recent runs
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/SourceIdPath"
+      responses:
+        "200":
+          description: Source status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SourceStatus"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /ingestion/runs:
+    get:
+      tags: [Admin]
+      operationId: listIngestionRuns
+      summary: List ingestion runs
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: source_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/IngestionStatus"
+        - $ref: "#/components/parameters/LimitQuery"
+        - $ref: "#/components/parameters/OffsetQuery"
+      responses:
+        "200":
+          description: Ingestion run page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IngestionRunPage"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+    post:
+      tags: [Admin]
+      operationId: triggerIngestion
+      summary: Trigger an on-demand ingestion run
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IngestionTrigger"
+      responses:
+        "202":
+          description: Run queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IngestionRun"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+
+  headers:
+    CacheControl:
+      description: Public cache policy; responses may be stale while revalidated.
+      schema:
+        type: string
+        example: public, max-age=60, stale-while-revalidate=300
+    ETag:
+      description: Entity tag for conditional requests.
+      schema:
+        type: string
+
+  parameters:
+    DistrictCodePath:
+      name: code
+      in: path
+      required: true
+      description: Stable district code, e.g. `HK-CW`.
+      schema:
+        type: string
+        pattern: "^HK-[A-Z]{2}$"
+    SourceIdPath:
+      name: source_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    FromQuery:
+      name: from
+      in: query
+      description: Inclusive lower bound on publication time (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+    ToQuery:
+      name: to
+      in: query
+      description: Exclusive upper bound on publication time (ISO 8601).
+      schema:
+        type: string
+        format: date-time
+    SourceIdsQuery:
+      name: source_ids
+      in: query
+      description: Repeat to filter by one or more sources.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          type: string
+          format: uuid
+    TopicsQuery:
+      name: topics
+      in: query
+      description: Repeat to filter by one or more topics.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          type: string
+    DistrictCodesQuery:
+      name: district_codes
+      in: query
+      description: Repeat to filter by one or more district codes.
+      style: form
+      explode: true
+      schema:
+        type: array
+        items:
+          type: string
+          pattern: "^HK-[A-Z]{2}$"
+    LimitQuery:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    OffsetQuery:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Unauthorized:
+      description: Missing or invalid admin credentials
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    NotFound:
+      description: Resource not found
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    Conflict:
+      description: Resource conflicts with an existing record
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+
+  schemas:
+    HealthStatus:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded, unavailable]
+        checks:
+          type: object
+          additionalProperties:
+            type: boolean
+
+    Problem:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+
+    LatLng:
+      type: object
+      required: [lat, lon]
+      properties:
+        lat:
+          type: number
+          minimum: -90
+          maximum: 90
+        lon:
+          type: number
+          minimum: -180
+          maximum: 180
+
+    District:
+      type: object
+      required: [id, code, name_en, name_zh_hant, centroid]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          pattern: "^HK-[A-Z]{2}$"
+        name_en:
+          type: string
+        name_zh_hant:
+          type: string
+        aliases:
+          type: array
+          items:
+            type: string
+        centroid:
+          $ref: "#/components/schemas/LatLng"
+        population:
+          type: integer
+          minimum: 0
+        geometry:
+          type: object
+          description: GeoJSON MultiPolygon, present only when requested.
+          additionalProperties: true
+
+    DistrictCollection:
+      type: object
+      required: [districts, total]
+      properties:
+        districts:
+          type: array
+          items:
+            $ref: "#/components/schemas/District"
+        total:
+          type: integer
+          enum: [18]
+
+    Marker:
+      type: object
+      required:
+        - district_id
+        - district_code
+        - name_en
+        - name_zh_hant
+        - centroid
+        - article_count
+        - latest_published_at
+      properties:
+        district_id:
+          type: string
+          format: uuid
+        district_code:
+          type: string
+          pattern: "^HK-[A-Z]{2}$"
+        name_en:
+          type: string
+        name_zh_hant:
+          type: string
+        centroid:
+          $ref: "#/components/schemas/LatLng"
+        article_count:
+          type: integer
+          minimum: 1
+        latest_published_at:
+          type: string
+          format: date-time
+        dominant_topic:
+          type: string
+        height_weight:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Normalized 0-1 value the client uses for marker height.
+
+    MarkerList:
+      type: object
+      required: [items, total, last_updated]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Marker"
+        total:
+          type: integer
+        last_updated:
+          type: string
+          format: date-time
+        applied_filters:
+          type: object
+          additionalProperties: true
+
+    Article:
+      type: object
+      required: [id, title, url, source, published_at, language, topic]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        url:
+          type: string
+          format: uri
+        source:
+          type: object
+          required: [id, name]
+          properties:
+            id:
+              type: string
+              format: uuid
+            name:
+              type: string
+        published_at:
+          type: string
+          format: date-time
+        language:
+          type: string
+          enum: [en, zh_hant]
+        topic:
+          type: string
+
+    ArticlePage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Article"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    Pagination:
+      type: object
+      required: [limit, offset, total]
+      properties:
+        limit:
+          type: integer
+        offset:
+          type: integer
+        total:
+          type: integer
+
+    Source:
+      type: object
+      required:
+        - id
+        - name
+        - domains
+        - acquisition
+        - topic
+        - refresh_interval_minutes
+        - active
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        domains:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        acquisition:
+          $ref: "#/components/schemas/SourceAcquisition"
+        feed_url:
+          type: string
+          format: uri
+        api_provider:
+          type: string
+        topic:
+          type: string
+        refresh_interval_minutes:
+          type: integer
+          minimum: 5
+          maximum: 1440
+        active:
+          type: boolean
+        consecutive_failures:
+          type: integer
+          minimum: 0
+        last_success_at:
+          type: string
+          format: date-time
+        last_error:
+          type: string
+
+    SourceCreate:
+      type: object
+      required: [name, domains, acquisition, topic]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        domains:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        acquisition:
+          $ref: "#/components/schemas/SourceAcquisition"
+        feed_url:
+          type: string
+          format: uri
+        api_provider:
+          type: string
+        topic:
+          type: string
+          minLength: 1
+        refresh_interval_minutes:
+          type: integer
+          minimum: 5
+          maximum: 1440
+          default: 15
+        active:
+          type: boolean
+          default: true
+
+    SourceUpdate:
+      type: object
+      minProperties: 1
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        domains:
+          type: array
+          minItems: 1
+          items:
+            type: string
+        acquisition:
+          $ref: "#/components/schemas/SourceAcquisition"
+        feed_url:
+          type: [string, "null"]
+          format: uri
+        api_provider:
+          type: [string, "null"]
+        topic:
+          type: string
+          minLength: 1
+        refresh_interval_minutes:
+          type: integer
+          minimum: 5
+          maximum: 1440
+        active:
+          type: boolean
+
+    SourceAcquisition:
+      type: string
+      enum: [open_news, rss, api, web]
+
+    SourceStatus:
+      type: object
+      required: [source, recent_runs]
+      properties:
+        source:
+          $ref: "#/components/schemas/Source"
+        recent_runs:
+          type: array
+          items:
+            $ref: "#/components/schemas/IngestionRun"
+
+    IngestionStatus:
+      type: string
+      enum: [queued, running, succeeded, partial, failed]
+
+    IngestionRun:
+      type: object
+      required: [id, source_id, status, trigger, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        source_id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/IngestionStatus"
+        trigger:
+          type: string
+          enum: [schedule, manual, retry]
+        started_at:
+          type: string
+          format: date-time
+        finished_at:
+          type: string
+          format: date-time
+        articles_found:
+          type: integer
+          minimum: 0
+        articles_new:
+          type: integer
+          minimum: 0
+        duplicates_removed:
+          type: integer
+          minimum: 0
+        mentions_found:
+          type: integer
+          minimum: 0
+        mentions_resolved:
+          type: integer
+          minimum: 0
+        errors:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+        created_at:
+          type: string
+          format: date-time
+
+    IngestionRunPage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/IngestionRun"
+        pagination:
+          $ref: "#/components/schemas/Pagination"
+
+    IngestionTrigger:
+      type: object
+      required: [source_ids]
+      properties:
+        source_ids:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: string
+            format: uuid
+
+    ReportCreate:
+      type: object
+      required: [district_code, reason]
+      properties:
+        district_code:
+          type: string
+          pattern: "^HK-[A-Z]{2}$"
+        article_id:
+          type: string
+          format: uuid
+        reason:
+          type: string
+          enum: [wrong_district, not_a_place, out_of_scope, other]
+        note:
+          type: string
+          maxLength: 1000
+
+    Report:
+      type: object
+      required: [id, district_code, reason, status, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        district_code:
+          type: string
+        article_id:
+          type: string
+          format: uuid
+        reason:
+          type: string
+        note:
+          type: string
+        status:
+          type: string
+          enum: [open, reviewed, resolved, dismissed]
+        created_at:
+          type: string
+          format: date-time
+
+    Meta:
+      type: object
+      required: [last_updated, sources, topics]
+      properties:
+        last_updated:
+          type: string
+          format: date-time
+        sources:
+          type: array
+          items:
+            type: object
+            required: [id, name]
+            properties:
+              id:
+                type: string
+                format: uuid
+              name:
+                type: string
+        topics:
+          type: array
+          items:
+            type: string
+        marker_encoding:
+          type: object
+          properties:
+            height:
+              type: string
+              example: article_count
+            color:
+              type: string
+              example: dominant_topic
